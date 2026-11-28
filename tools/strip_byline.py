@@ -30,7 +30,7 @@ RULES = [
     (r',\s*\["p",\s*"Jay Han"\]', ""),
     # JSON/JS 필드 통째
     (r'"(by|author|copy_card_by)":\s*"[^"]*Jay Han[^"]*"', r'"\1": ""'),
-    (r'(\bbyline:\s*)"[^"가-힣]*Jay Han[^"가-힣]*"', r'\1""'),
+    (r'(\bbyline:\s*)"(?!© Jay Han")[^"가-힣]*Jay Han[^"가-힣]*"', r'\1""'),   # 첫 화면의 "© Jay Han" 은 남김(2026-11-29 사용자 지시)
     # 제목 끝 " — Jay Han"
     (r"\s*—\s*Jay Han(?=</title>|\")", ""),
     # 출처 줄 " | Jay Han"
@@ -73,6 +73,7 @@ def main():
             for m in CHECK.finditer(u):
                 ctx = u[max(0, m.start() - 60):m.end() + 30].replace("\n", "⏎")
                 if site == "fe" and rel == "i18n.js" and HANGUL.search(ctx): continue   # 한국어 byline 은 남김
+                if "© Jay Han" in ctx and (rel == "i18n.js" or rel.endswith("index.html")): continue   # 첫 화면 저작권 표시는 남김
                 if "t==='Jay Han'" in ctx or "#jayhan" in ctx.lower() or 'id="jayhan"' in ctx: continue  # 쓰이지 않는 코드·CSS
                 left.append((rel, ctx))
             if u != t:
