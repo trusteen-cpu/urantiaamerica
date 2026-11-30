@@ -120,6 +120,7 @@ html[data-dark="1"] h3.st{color:#cfe0ff}
 <script>
 var BOOK=null,CUR={p:0,s:0},SPK=window.speechSynthesis,VOICES=[],QUEUE=[],QI=-1,PLAYING=false;
 var $=function(s){return document.querySelector(s)};
+function fmtIt(q){if(!q.it)return esc(q.text);var o='',c=0;q.it.forEach(function(r){o+=esc(q.text.slice(c,r[0]))+'<i>'+esc(q.text.slice(r[0],r[1]))+'</i>';c=r[1];});return o+esc(q.text.slice(c));}
 function esc(t){return (t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function load(k,d){try{var v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}}
@@ -252,7 +253,7 @@ function renderBody(){
   var h='<h2 class="pt">'+esc(p.title)+'</h2><div class="pn">'+(p.no===0?'Introduction':'Fascicule '+p.no)+'</div>';
   h+='<h3 class="st">'+(s.sec?esc(String(s.lab||s.sec))+'. ':'')+esc(s.title||(s.sec===0?'Introduction':'Section '+s.sec))+'</h3>';
   s.paras.forEach(function(q,i){
-    h+='<div class="pa" id="q'+i+'"><div class="c">'+esc(q.cit)+'</div><div class="t">'+esc(q.text)+
+    h+='<div class="pa" id="q'+i+'"><div class="c">'+esc(q.cit)+'</div><div class="t">'+fmtIt(q)+
        '</div><button class="s" data-i="'+i+'" title="Écouter ce paragraphe">🔊</button></div>';
   });
   h+='<div class="nav"><button id="prev">← Section précédente</button><button id="nextb">Section suivante →</button></div>';
