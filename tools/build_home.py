@@ -58,6 +58,8 @@ def page(lang):
     for i, m in enumerate(m for m in S["menu"] if lang in m.get("only", [lang])):
         href = S["links"][lang].get(m["id"]) or f'soon.html?p={m["id"]}&amp;lang={lang}'
         items.append(f'<li><a href="{href}"><span class="num">{i + 1}</span><span class="name">{html.escape(m[lang])}</span></a></li>')
+    lead = {"es": "Contacto: ", "fr": "Contact : ", "pt": "Contato: "}.get(lang, "Contact: ")  # 2026-12-03 사용자 지시: 주소 대신 문의 메일
+    s = re.sub(r'<footer id="footer">.*?</footer>', lambda m: f'<footer id="footer">Urantia America · {lead}<a href="mailto:trusteen@gmail.com">trusteen@gmail.com</a></footer>', s, count=1)
     s = sub(s, '<ol class="menu" id="menu"></ol>', '<ol class="menu" id="menu">\n' + "\n".join(items) + "\n</ol>")
     s = sub(s, f'<script src="i18n.js?v={VER}"></script>', f'<script>window.FORCE_LANG = "{lang}";</script>\n<script src="i18n.js?v={VER}"></script>')
     return s
