@@ -7,7 +7,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.normpath(os.path.join(HERE, "..", "site"))
 BASE = "https://america.urantiareaders.com"
-VER = "20261125a"
+VER = "20261205a"
 LOCALE = {"en": "en_US", "es": "es_ES", "fr": "fr_FR", "pt": "pt_BR"}
 DESC = {
     "en": "Study resources for The Urantia Book in one place: the full text, paper-by-paper commentary, topical studies, glossary, maps, chronology, and questions and answers.",
