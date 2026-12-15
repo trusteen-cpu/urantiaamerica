@@ -43,7 +43,7 @@ html[data-dark="1"] h3.st{color:#cfe0ff}
 .pa .t{flex:1;font-size:var(--fs);line-height:1.75;text-align:justify;hyphens:auto}
 .pa.hl{background:#fff4c9;box-shadow:inset 4px 0 0 #d9a520;border-radius:6px}
 html[data-dark="1"] .pa.hl{background:#4a3f1c}
-.br{font-family:system-ui,"Segoe UI",Arial,sans-serif;font-size:.8em;color:var(--teal);white-space:normal}
+.br{font-family:system-ui,"Segoe UI",Arial,sans-serif;font-size:.84em;color:var(--teal);white-space:normal;background:rgba(15,107,102,.09);border-radius:6px;padding:1px 5px;margin-left:2px}
 .br a,.br span.x{color:var(--teal);text-decoration:none;border-bottom:1px dotted currentColor;white-space:nowrap;font-weight:600}
 .br a:hover{color:#c0392b;border-bottom-style:solid}
 .br span.x{color:var(--dim);border-bottom:0;font-weight:400}
@@ -66,7 +66,7 @@ body.nobr .br{display:none}
  <button class="btn" id="burger">☰ Contents</button>
  <h1>Reading with the Bible <span style="opacity:.65;font-weight:400">— Bible references in The Urantia Book</span></h1>
  <span class="sp"></span>
- <button class="btn on" id="tg" title="Show/hide Bible references">Bible refs: on</button>
+ <button class="btn on" id="tg" title="Click to turn Bible references on or off">Bible refs ✓ on</button>
  <button class="btn" id="fs" title="Text size">A</button>
  <button class="btn" id="dark" title="Dark mode">◐</button>
 </header>
@@ -106,7 +106,7 @@ function one(rs){
 }
 function UB_P(d){
   P=d;var h='<h2 class="pt">'+esc(d.title)+'</h2><div class="pn">'+(d.no===0?'FOREWORD':'PAPER '+d.no)+'</div>';
-  h+='<div class="note">A reference such as <b style="color:var(--teal)">(John 4:24)</b> at the end of a paragraph marks a related Bible passage. Click it to read that verse in the King James Version. Hover over it to see how the passages relate (same event · quotation or allusion · compare) and the key words.<br><span style="color:var(--dim)">Bible cross-references: <i>The Paramony</i> by Duane L. Faw, as published by The Urantia Book Fellowship.</span></div>';
+  h+='<div class="note">'+(d.no===0?'The <b>Foreword</b> defines terms, so Bible references are rare there (they begin at 0:2.9). They are most frequent in Part IV, the life and teachings of Jesus (Papers 120–196).<br>':'')+'A reference such as <b style="color:var(--teal)">(John 4:24)</b> at the end of a paragraph marks a related Bible passage. Click it to read that verse in the King James Version. Hover over it to see how the passages relate (same event · quotation or allusion · compare) and the key words.<br><span style="color:var(--dim)">Bible cross-references: <i>The Paramony</i> by Duane L. Faw, as published by The Urantia Book Fellowship.</span></div>';
   d.secs.forEach(function(s,si){
     h+='<h3 class="st" id="s'+si+'">'+esc(s.title||(s.sec===0?'Introduction':'Section '+s.sec))+'</h3>';
     s.paras.forEach(function(q){
@@ -128,12 +128,12 @@ function openP(no,cit){
   WANT=cit||null;
   if(P&&P.no===no){UB_P(P);return}
   var s=document.createElement('script');s.src='data/p'+('00'+no).slice(-3)+'.js';document.head.appendChild(s);
-  save('ubb_p',no);if(window.innerWidth<=900)$('#side').classList.remove('open');
+  save('ubb_p2',no);if(window.innerWidth<=900)$('#side').classList.remove('open');
 }
 function route(){
   var m=/^#?(\d+)(?::(\d+)\.(\d+))?/.exec(decodeURIComponent(location.hash||''));
   if(m){openP(+m[1],m[2]?m[1]+':'+m[2]+'.'+m[3]:null);return}
-  var no=+load('ubb_p','-1'),f=TOC.find(function(x){return x.no===no&&x.on})||TOC.find(function(x){return x.on});
+  var no=+load('ubb_p2','-1'),f=TOC.find(function(x){return x.no===no&&x.on})||TOC.find(function(x){return x.no===1&&x.on})||TOC.find(function(x){return x.on});
   openP(f.no);
 }
 window.addEventListener('hashchange',route);
@@ -146,8 +146,8 @@ $('#wrap').addEventListener('click',function(e){
   var b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go});
 $('#q').oninput=function(){renderTOC(this.value)};
 $('#burger').onclick=function(){$('#side').classList.toggle('open')};
-function applyB(){var on=load('ubb_br','1')==='1';document.body.classList.toggle('nobr',!on);$('#tg').classList.toggle('on',on);$('#tg').textContent=on?'Bible refs: on':'Bible refs: off'}
-$('#tg').onclick=function(){save('ubb_br',load('ubb_br','1')==='1'?'0':'1');applyB()};applyB();
+function applyB(){var on=load('ubb_br2','1')==='1';document.body.classList.toggle('nobr',!on);$('#tg').classList.toggle('on',on);$('#tg').textContent=on?'Bible refs ✓ on':'Bible refs ✕ off'}
+$('#tg').onclick=function(){save('ubb_br2',load('ubb_br2','1')==='1'?'0':'1');applyB()};applyB();
 var FSZ=['16px','18px','20px','23px'],fi=+load('ub_fs','1');
 function applyF(){document.documentElement.style.setProperty('--fs',FSZ[fi]);save('ub_fs',fi)}
 $('#fs').onclick=function(){fi=(fi+1)%FSZ.length;applyF()};applyF();
