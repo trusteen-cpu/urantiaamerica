@@ -47,7 +47,6 @@ html[data-dark="1"] .pa.hl{background:#4a3f1c}
 .br a,.br span.x{color:var(--teal);text-decoration:none;border-bottom:1px dotted currentColor;white-space:nowrap;font-weight:600}
 .br a:hover{color:#c0392b;border-bottom-style:solid}
 .br span.x{color:var(--dim);border-bottom:0;font-weight:400}
-body.nobr .br{display:none}
 .mb{all:unset;cursor:pointer;font-size:.92em;color:#fff;background:var(--teal);border-radius:999px;padding:0 8px;margin-left:2px;white-space:nowrap}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:46px;border-top:1px solid var(--line);padding-top:16px}
 .nav button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer;font-family:inherit;font-size:14px}
@@ -66,7 +65,6 @@ body.nobr .br{display:none}
  <button class="btn" id="burger">☰ Contents</button>
  <h1>Reading with the Bible <span style="opacity:.65;font-weight:400">— Bible references in The Urantia Book</span></h1>
  <span class="sp"></span>
- <button class="btn on" id="tg" title="Click to turn Bible references on or off">Bible refs ✓ on</button>
  <button class="btn" id="fs" title="Text size">A</button>
  <button class="btn" id="dark" title="Dark mode">◐</button>
 </header>
@@ -146,8 +144,6 @@ $('#wrap').addEventListener('click',function(e){
   var b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go});
 $('#q').oninput=function(){renderTOC(this.value)};
 $('#burger').onclick=function(){$('#side').classList.toggle('open')};
-function applyB(){var on=load('ubb_br2','1')==='1';document.body.classList.toggle('nobr',!on);$('#tg').classList.toggle('on',on);$('#tg').textContent=on?'Bible refs ✓ on':'Bible refs ✕ off'}
-$('#tg').onclick=function(){save('ubb_br2',load('ubb_br2','1')==='1'?'0':'1');applyB()};applyB();
 var FSZ=['16px','18px','20px','23px'],fi=+load('ub_fs','1');
 function applyF(){document.documentElement.style.setProperty('--fs',FSZ[fi]);save('ub_fs',fi)}
 $('#fs').onclick=function(){fi=(fi+1)%FSZ.length;applyF()};applyF();
